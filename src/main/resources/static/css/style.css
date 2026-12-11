@@ -1,0 +1,114 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    margin: 0;
+}
+
+header {
+    background: #e3edfa;
+    padding: 20px;
+}
+
+nav a {
+    margin-right: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+h1, h2 {
+    color: #263b53;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #e3edfa;
+}
+
+input, select, textarea {
+    padding: 10px;
+    margin: 5px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button, .button {
+    background: #3978bd;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+a {
+    color: #3978bd;
+}
+
+.form-box {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 6px;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+.success {
+    color: green;
+}
+
+.inline {
+    display: inline;
+}
+
+.product-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    cursor: zoom-in;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+textarea {
+    resize: vertical;
+    font-family: inherit;
+    max-width: 100%;
+}

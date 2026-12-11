@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Пользователи — Ломбард</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+  <h1>Ломбард</h1>
+
+  <nav>
+    <a th:href="@{/pledges}">Главная</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h2>Управление пользователями</h2>
+
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Логин</th>
+      <th>Роль</th>
+      <th>Действия</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="user : ${users}">
+
+      <td th:text="${user.id}"></td>
+      <td th:text="${user.username}"></td>
+      <td th:text="${user.role}"></td>
+
+      <td>
+        <form th:action="@{/admin/users/{id}/role(id=${user.id})}"
+              method="post">
+
+          <select name="role">
+            <option th:each="role : ${roles}"
+                    th:value="${role}"
+                    th:text="${role}"
+                    th:selected="${role == user.role}">
+            </option>
+          </select>
+
+          <button type="submit">Сохранить</button>
+
+        </form>
+      </td>
+
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Статистика — Ломбард</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+  <h1>Ломбард</h1>
+
+  <nav>
+    <a th:href="@{/pledges}">Главная</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h2>Статистика ломбарда</h2>
+
+  <table>
+    <thead>
+    <tr>
+      <th>Показатель</th>
+      <th>Значение</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr>
+      <td>Всего пользователей</td>
+      <td th:text="${totalUsers}"></td>
+    </tr>
+
+    <tr>
+      <td>Всего залогов</td>
+      <td th:text="${totalPledges}"></td>
+    </tr>
+
+    <tr>
+      <td>Активные залоги</td>
+      <td th:text="${active}"></td>
+    </tr>
+
+    <tr>
+      <td>Возвращено владельцам</td>
+      <td th:text="${redeemed}"></td>
+    </tr>
+
+    <tr>
+      <td>Выставлено на продажу</td>
+      <td th:text="${forSale}"></td>
+    </tr>
+
+    <tr>
+      <td>Продано</td>
+      <td th:text="${sold}"></td>
+    </tr>
+
+    <tr>
+      <td>Сумма займов по всем сохранённым записям</td>
+      <td th:text="${totalAmount} + ' ₽'"></td>
+    </tr>
+
+    <tr>
+      <td>Сумма действующих займов</td>
+      <td th:text="${activeAmount} + ' ₽'"></td>
+    </tr>
+
+    <tr>
+      <td>Среднее время нахождения активных залогов в ломбарде</td>
+      <td th:text="${averageActiveDays != null
+                    ? averageActiveDays + ' дн.'
+                    : 'Нет данных'}"></td>
+    </tr>
+    </tbody>
+  </table>
+
+  <p>
+    Среднее время рассчитывается от даты приёма до сегодняшнего дня
+    для вещей со статусом «В залоге».
+    Это прошедшее время хранения, а не срок до будущего выкупа.
+  </p>
+
+</div>
+
+</body>
+</html>

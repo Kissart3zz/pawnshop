@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Залог — Ломбард</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="form-box">
+
+  <h2 th:text="${pledge.id == null
+        ? 'Добавление залога'
+        : 'Редактирование залога'}">
+  </h2>
+
+  <p class="error"
+     th:if="${error != null}"
+     th:text="${error}">
+  </p>
+
+  <form th:action="@{/pledges/save}"
+        th:object="${pledge}"
+        method="post"
+        enctype="multipart/form-data">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Название вещи</label>
+    <input type="text" th:field="*{name}" required>
+
+    <label>Категория</label>
+    <input type="text" th:field="*{category}" required>
+
+    <label>Описание</label>
+    <textarea th:field="*{description}" rows="4"></textarea>
+
+    <label>Сумма займа</label>
+    <input type="number"
+           th:field="*{amount}"
+           min="0.01"
+           step="0.01"
+           required>
+
+    <label>Цена продажи</label>
+    <input type="number"
+           th:field="*{salePrice}"
+           min="0.01"
+           step="0.01">
+
+    <label>Дата приёма</label>
+    <input type="date"
+           th:field="*{pledgeDate}"
+           min="2000-01-01"
+           th:max="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}"
+           required>
+
+    <label>Срок возврата</label>
+    <input type="date"
+           th:field="*{returnDate}"
+           min="2000-01-01"
+           max="2100-12-31"
+           required>
+
+    <label>Фотография</label>
+
+    <div th:if="${pledge.imageUrl != null
+                     and !pledge.imageUrl.isBlank()}">
+
+      <img class="product-image"
+           th:src="${pledge.imageUrl}"
+           alt="Текущая фотография">
+
+    </div>
+
+    <input type="file"
+           name="photo"
+           accept="image/jpeg,image/png">
+
+    <label>Статус</label>
+
+    <select th:field="*{status}">
+
+      <option value="ACTIVE">В залоге</option>
+
+      <option value="REDEEMED">
+        Возвращён владельцу
+      </option>
+
+      <option value="FOR_SALE">В продаже</option>
+
+      <option value="SOLD">Продан</option>
+
+    </select>
+
+    <button type="submit">Сохранить</button>
+
+    <a th:href="@{/pledges}">Отмена</a>
+
+  </form>
+
+</div>
+
+</body>
+</html>

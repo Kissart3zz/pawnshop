@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Ломбард</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+  <h1>Ломбард</h1>
+
+  <nav>
+    <a th:href="@{/pledges}">Главная</a>
+
+    <a th:if="${staff}"
+       th:href="@{/statistics}">Статистика</a>
+
+    <a th:if="${admin}"
+       th:href="@{/admin/users}">Пользователи</a>
+
+    <a th:href="@{/about}">Об авторе</a>
+
+    <form class="inline"
+          th:action="@{/logout}" method="post">
+      <button type="submit">Выйти</button>
+    </form>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h2 th:text="${staff
+        ? 'Список залогов'
+        : 'Каталог товаров'}"></h2>
+
+  <form th:action="@{/pledges}" method="get">
+
+    <input type="text"
+           name="keyword"
+           th:value="${keyword}"
+           placeholder="Название или категория">
+
+    <select name="sort">
+
+      <option value="name"
+              th:selected="${sort == 'name'}">
+        По названию
+      </option>
+
+      <option th:if="${staff}"
+              value="amount"
+              th:selected="${sort == 'amount'}">
+        Сумма займа ↑
+      </option>
+
+      <option th:if="${staff}"
+              value="amountDesc"
+              th:selected="${sort == 'amountDesc'}">
+        Сумма займа ↓
+      </option>
+
+      <option value="salePrice"
+              th:selected="${sort == 'salePrice'}">
+        Цена продажи ↑
+      </option>
+
+      <option value="salePriceDesc"
+              th:selected="${sort == 'salePriceDesc'}">
+        Цена продажи ↓
+      </option>
+
+      <option th:if="${staff}"
+              value="pledgeDate"
+              th:selected="${sort == 'pledgeDate'}">
+        По дате приёма
+      </option>
+
+      <option th:if="${staff}"
+              value="returnDate"
+              th:selected="${sort == 'returnDate'}">
+        По сроку возврата
+      </option>
+
+    </select>
+
+    <button type="submit">Применить</button>
+
+    <a th:href="@{/pledges}">Сбросить</a>
+
+  </form>
+
+  <a th:if="${staff}"
+     class="button"
+     th:href="@{/pledges/add}">
+    Добавить залог
+  </a>
+
+  <p th:if="${#lists.isEmpty(pledges)}">
+    Записи не найдены
+  </p>
+
+  <table>
+
+    <thead>
+    <tr>
+      <th>Фото</th>
+      <th>Название</th>
+      <th>Категория</th>
+      <th>Описание</th>
+      <th th:if="${staff}">Сумма займа</th>
+      <th>Цена продажи</th>
+      <th th:if="${staff}">Дата приёма</th>
+      <th th:if="${staff}">Срок возврата</th>
+      <th th:if="${staff}">Статус</th>
+      <th th:if="${staff}">Действия</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="pledge : ${pledges}">
+
+      <td>
+        <a th:if="${pledge.imageUrl != null
+                           and !pledge.imageUrl.isBlank()}"
+           th:href="${pledge.imageUrl}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <img class="product-image"
+               th:src="${pledge.imageUrl}"
+               alt="Фото"
+               title="Нажмите для увеличения">
+
+        </a>
+
+        <span th:if="${pledge.imageUrl == null
+                             or pledge.imageUrl.isBlank()}">
+                    Нет фото
+                </span>
+      </td>
+
+      <td th:text="${pledge.name}"></td>
+      <td th:text="${pledge.category}"></td>
+      <td th:text="${pledge.description}"></td>
+
+      <td th:if="${staff}"
+          th:text="${pledge.amount}"></td>
+
+      <td th:text="${pledge.salePrice}"></td>
+
+      <td th:if="${staff}"
+          th:text="${pledge.pledgeDate}"></td>
+
+      <td th:if="${staff}"
+          th:text="${pledge.returnDate}"></td>
+
+      <td th:if="${staff}"
+          th:switch="${pledge.status}">
+
+                <span th:case="${T(com.example.pawnshop.model.PledgeStatus).ACTIVE}">
+                    В залоге
+                </span>
+
+        <span th:case="${T(com.example.pawnshop.model.PledgeStatus).REDEEMED}">
+                    Возвращён владельцу
+                </span>
+
+        <span th:case="${T(com.example.pawnshop.model.PledgeStatus).FOR_SALE}">
+                    В продаже
+                </span>
+
+        <span th:case="${T(com.example.pawnshop.model.PledgeStatus).SOLD}">
+                    Продан
+                </span>
+
+      </td>
+
+      <td th:if="${staff}">
+
+        <a th:href="@{/pledges/edit/{id}(id=${pledge.id})}">
+          Редактировать
+        </a>
+
+        <form th:action="@{/pledges/delete/{id}(id=${pledge.id})}"
+              method="post">
+
+          <button type="submit">Удалить</button>
+
+        </form>
+
+      </td>
+
+    </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Вход — Ломбард</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="form-box">
+
+  <h1>Ломбард</h1>
+  <h2>Вход в систему</h2>
+
+  <p class="error" th:if="${param.error != null}">
+    Неверный логин или пароль
+  </p>
+
+  <p class="success" th:if="${param.registered != null}">
+    Регистрация прошла успешно
+  </p>
+
+  <p th:if="${param.roleChanged != null}">
+    Права доступа изменились или учётная запись недоступна.
+    Войдите заново. Если вход не удаётся, обратитесь
+    к администратору.
+  </p>
+
+  <form th:action="@{/login}" method="post">
+
+    <label for="username">Логин</label>
+    <input id="username"
+           type="text"
+           name="username"
+           autocomplete="username"
+           required>
+
+    <label for="password">Пароль</label>
+    <input id="password"
+           type="password"
+           name="password"
+           autocomplete="current-password"
+           required>
+
+    <button type="submit">Войти</button>
+
+  </form>
+
+  <p>
+    Нет аккаунта?
+    <a th:href="@{/register}">Зарегистрироваться</a>
+  </p>
+
+</div>
+
+</body>
+</html>

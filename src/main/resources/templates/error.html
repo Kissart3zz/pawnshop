@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Ошибка — Ломбард</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="form-box">
+
+  <h1>Произошла ошибка</h1>
+
+  <p class="error"
+     th:text="${message != null and !message.isBlank()
+       ? message : 'Не удалось выполнить запрос'}">
+  </p>
+
+  <p>Проверьте введённые данные или попробуйте позже.</p>
+
+  <a class="button" th:href="@{/pledges}">
+    Вернуться на главную
+  </a>
+
+</div>
+
+</body>
+</html>
